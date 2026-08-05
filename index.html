@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAVILION A - Malaysia B2B Gold Bullion & High Value Logistics | Institutional Portal</title>
+  
+  <!-- Modern Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Top Spot Rate Ticker Bar -->
+  <div class="ticker-bar">
+    <div class="ticker-group">
+      <span class="badge-live">LIVE TICKER</span>
+      <div class="ticker-item">
+        <span class="ticker-label">XAU/MYR (g):</span>
+        <span class="ticker-val up" id="live-gold-gram">RM 454.126 / g</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">XAU/MYR (tael):</span>
+        <span class="ticker-val up" id="live-gold-tael">RM 17,166.00 / tael</span>
+      </div>
+      <div class="ticker-item">
+        <span class="ticker-label">Silver (g):</span>
+        <span class="ticker-val up">RM 5.28 / g</span>
+      </div>
+    </div>
+    <div style="color: var(--text-muted); font-size: 0.85rem; font-weight: 500;">
+      <i class="fas fa-shield-alt" style="color: var(--gold-primary); margin-right: 6px;"></i> LBMA Certified Bullion & Parcel King Secured Escort
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <a href="#" class="brand-logo">
+      <div class="logo-symbol">PA</div>
+      <div class="brand-text">
+        <h1>PAVILION A</h1>
+        <span>BULLION & LOGISTICS</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#hero" class="active">Trading Desk</a></li>
+      <li><a href="#features">B2B Solutions</a></li>
+      <li><a href="#parcel-king">Parcel King Logistics</a></li>
+      <li><a href="#app-showcase">Mobile App</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn btn-outline" onclick="openPitchModal()"><i class="fas fa-briefcase"></i> Technical Strategy Pitch</button>
+      <a href="#app-showcase" class="btn btn-primary"><i class="fas fa-lock"></i> B2B Portal Login</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero container" id="hero">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <i class="fas fa-crown"></i> RM 995.5M+ B2B Turnover • 1,672+ Merchants
+        </div>
+        <h1 class="hero-title">
+          Next-Generation <span>B2B Gold Bullion</span> & High-Value Logistics
+        </h1>
+        <p class="hero-subtitle">
+          Institutional precious metals trading, real-time XAU price lock-in, and end-to-end chain-of-custody delivery for Malaysia's leading jewelers & pawnshops.
+        </p>
+
+        <div style="display: flex; gap: 16px;">
+          <a href="#app-showcase" class="btn btn-primary"><i class="fas fa-mobile-alt"></i> Explore Mobile App</a>
+          <a href="#logistics" class="btn btn-outline"><i class="fas fa-truck-loading"></i> Track Delivery Order</a>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3>1,672+</h3>
+            <p>B2B Merchants & Jewelers</p>
+          </div>
+          <div class="stat-item">
+            <h3>RM 995.5M+</h3>
+            <p>Total Transaction Volume</p>
+          </div>
+          <div class="stat-item">
+            <h3>100%</h3>
+            <p>Insured Vault Transit</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live B2B Spot Order Calculator Component -->
+      <div class="trade-card">
+        <div class="trade-header">
+          <div>
+            <h3 style="font-size: 1.2rem; font-weight: 800; color: #ffffff;">Institutional Spot Order</h3>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">Real-time price lock-in with zero slippage</p>
+          </div>
+          <div class="trade-tabs">
+            <button class="trade-tab active-buy" id="tab-buy">BUY</button>
+            <button class="trade-tab" id="tab-sell">SELL</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Bullion Product</label>
+          <select class="form-select" id="calc-product">
+            <option value="fortuna-5g" data-weight="5" data-premium="15">Fortuna Minted Bar - 5g (999.9 Fine Gold)</option>
+            <option value="pamp-50g" data-weight="50" data-premium="45" selected>PAMP Casting Bar - 50g (999.9 Bullion)</option>
+            <option value="pamp-100g" data-weight="100" data-premium="80">PAMP Casting Bar - 100g (999.9 Bullion)</option>
+            <option value="jewellery-tael" data-weight="37.8" data-premium="0">Jewellery Tael Trading (999.9 Standard)</option>
+          </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label class="form-label">Order Quantity (Units)</label>
+            <input type="number" class="form-input" id="calc-qty" value="10" min="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Total Pure Gold Weight</label>
+            <div class="form-input" id="calc-weight-gram" style="display: flex; align-items: center; color: var(--gold-primary); font-weight: 800; background: var(--bg-input);">500 g</div>
+          </div>
+        </div>
+
+        <div class="trade-summary">
+          <div class="summary-row">
+            <span>Spot Value (XAU/MYR):</span>
+            <span id="calc-subtotal" style="font-family: var(--font-mono); font-weight: 800; color: #ffffff;">RM 227,063.00</span>
+          </div>
+          <div class="summary-row" id="calc-discount-row">
+            <span>B2B Merchant Volume Discount:</span>
+            <span style="color: var(--gain-green); font-weight: 800;">- RM 450.00 (TIER 1)</span>
+          </div>
+          <div class="summary-row" style="padding-top: 10px; border-top: 1px dashed var(--border-color); margin-top: 8px;">
+            <span style="font-weight: 800; color: #ffffff;" id="lbl-summary-total">Est. Total Purchase Lock:</span>
+            <span class="summary-total" id="calc-total">RM 226,613.00</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btn-lock-spot" style="width: 100%; justify-content: center; padding: 14px; font-size: 1rem;">
+          <i class="fas fa-lock"></i> LOCK IN SPOT BUY (PURCHASE)
+        </button>
+      </div>
+    </section>
+
+    <!-- Editorial Feature Showcase -->
+    <section class="container" id="features" style="padding-bottom: 60px;">
+      <div class="section-title">
+        <h2>Enterprise Precious Metals Infrastructure</h2>
+        <p>Purpose-built for gold merchants, pawnshops, and high-value logistics partners in Malaysia.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature Card 1 -->
+        <div class="feature-card">
+          <div>
+            <img src="assets/gold_bullion_bars.jpg" alt="LBMA Gold Bullion Bars" class="feature-media">
+            <h3>PAMP & Fortuna Bullion Sourcing</h3>
+            <p>Direct supply of PAMP Suisse, Fortuna, and LBMA-certified 999.9 fine gold bars with digital certificates of assay.</p>
+          </div>
+          <div style="margin-top: 20px; font-weight: 700; font-size: 0.85rem; color: var(--gold-primary);">
+            <i class="fas fa-check-circle"></i> 99.99% Fine Gold Guaranteed
+          </div>
+        </div>
+
+        <!-- Feature Card 2 -->
+        <div class="feature-card">
+          <div>
+            <img src="assets/armored_transport.jpg" alt="Armored Transport Vehicle" class="feature-media">
+            <h3>Parcel King Armored Transport</h3>
+            <p>Full chain-of-custody delivery tracking from secured vault release to armored vehicle transit and branch delivery.</p>
+          </div>
+          <div style="margin-top: 20px; font-weight: 700; font-size: 0.85rem; color: var(--gold-primary);">
+            <i class="fas fa-truck-shield"></i> 100% Insured Fleet Escort
+          </div>
+        </div>
+
+        <!-- Feature Card 3 -->
+        <div class="feature-card">
+          <div>
+            <img src="assets/parcel_king_logo.jpg" alt="Parcel King B2B Account" class="feature-media" style="object-fit: contain; background: #ffffff; padding: 12px;">
+            <h3>Multi-Branch Subaccounts</h3>
+            <p>Manage multiple branch locations, subaccount credit/debit XAU balances, and purchase order (PO/SO) statements seamlessly.</p>
+          </div>
+          <div style="margin-top: 20px; font-weight: 700; font-size: 0.85rem; color: var(--gold-primary);">
+            <i class="fas fa-sitemap"></i> Hierarchy & Role-Based Access
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Mobile App Showcase -->
+    <section class="container" id="app-showcase">
+      <div class="showcase-wrapper">
+        <div class="app-frame-container">
+          
+          <div class="app-details">
+            <div class="hero-tag" style="background: rgba(245, 192, 101, 0.12);">
+              <i class="fas fa-mobile-alt"></i> Redesigned Mobile Experience
+            </div>
+            <h2>PA Master Mobile App Re-Imagined</h2>
+            <p style="color: var(--text-muted); margin-bottom: 28px; font-size: 1.05rem;">
+              Rebuilding the B2B mobile trading portal with real-time spot lock, order history, and Parcel King logistics tracking.
+            </p>
+
+            <div class="app-screen-selector">
+              <div class="screen-btn active" id="btn-screen-home" onclick="switchMobileTab('home')">
+                <div class="screen-icon"><i class="fas fa-chart-line"></i></div>
+                <div>
+                  <div style="font-weight: 800; color: #ffffff;">Live Spot & Dashboard</div>
+                  <div style="font-size: 0.8rem; color: var(--text-muted);">Real-time ticker, announcements & quick trade CTA</div>
+                </div>
+              </div>
+
+              <div class="screen-btn" id="btn-screen-trade" onclick="switchMobileTab('trade')">
+                <div class="screen-icon"><i class="fas fa-coins"></i></div>
+                <div>
+                  <div style="font-weight: 800; color: #ffffff;">Instant Spot Lock (Buy / Sell)</div>
+                  <div style="font-size: 0.8rem; color: var(--text-muted);">Subaccount selection, weight lock-in & order confirmation</div>
+                </div>
+              </div>
+
+              <div class="screen-btn" id="btn-screen-orders" onclick="switchMobileTab('orders')">
+                <div class="screen-icon"><i class="fas fa-list-alt"></i></div>
+                <div>
+                  <div style="font-weight: 800; color: #ffffff;">B2B Orders & Approvals</div>
+                  <div style="font-size: 0.8rem; color: var(--text-muted);">Order status tracking (Booked, Pending TBC Approval, Cancelled)</div>
+                </div>
+              </div>
+
+              <div class="screen-btn" id="btn-screen-do" onclick="switchMobileTab('do')">
+                <div class="screen-icon"><i class="fas fa-boxes"></i></div>
+                <div>
+                  <div style="font-weight: 800; color: #ffffff;">Parcel King Logistics (DO)</div>
+                  <div style="font-size: 0.8rem; color: var(--text-muted);">Parcel King secure transport status & PO/SO statements</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- iPhone 16 Frame Mockup -->
+          <div class="iphone-frame">
+            <div class="notch"></div>
+            
+            <div class="app-viewport" id="mobile-app-viewport">
+              <!-- Dynamically populated by app.js -->
+            </div>
+
+            <!-- Mobile App Bottom Navigation -->
+            <div class="app-nav-bar">
+              <a class="app-nav-item active" id="nav-home" onclick="switchMobileTab('home')">
+                <span class="app-nav-icon"><i class="fas fa-home"></i></span>
+                <span>Home</span>
+              </a>
+              <a class="app-nav-item" id="nav-trade" onclick="switchMobileTab('trade')">
+                <span class="app-nav-icon"><i class="fas fa-exchange-alt"></i></span>
+                <span>Trade</span>
+              </a>
+              <a class="app-nav-item" id="nav-orders" onclick="switchMobileTab('orders')">
+                <span class="app-nav-icon"><i class="fas fa-file-invoice"></i></span>
+                <span>Orders</span>
+              </a>
+              <a class="app-nav-item" id="nav-do" onclick="switchMobileTab('do')">
+                <span class="app-nav-icon"><i class="fas fa-truck"></i></span>
+                <span>Logistics</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Parcel King Brand Feature Spotlight (Relocated cleanly lower down) -->
+    <section class="container" id="parcel-king">
+      <div class="parcel-king-banner">
+        <img src="assets/parcel_king_logo.jpg" alt="Parcel King Secured Logistics Logo" class="parcel-king-logo-img">
+        <div>
+          <div style="font-size: 0.85rem; font-family: var(--font-mono); color: var(--gold-primary); font-weight: 800; letter-spacing: 1px; text-transform: uppercase;">In-House Armored Logistics Arm</div>
+          <h2 style="font-size: 1.6rem; font-weight: 900; color: #ffffff; margin: 4px 0 8px;">Parcel King Secured Logistics</h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">
+            Integrated high-value armored transport with GPS chain-of-custody tracking, insured vault release, and dual-signature OTP verification for jewelers across Malaysia.
+          </p>
+        </div>
+        <div style="text-align: right;">
+          <a href="#logistics" class="btn btn-outline" style="white-space: nowrap;"><i class="fas fa-shield-alt"></i> Track Cargo DO</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secured Logistics Tracking Tool -->
+    <section class="container" id="logistics" style="margin-bottom: 80px;">
+      <div class="trade-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+          <div>
+            <h2 style="font-size: 1.8rem; font-weight: 900; color: #ffffff; margin-bottom: 6px;">Parcel King High-Value Delivery Tracking</h2>
+            <p style="color: var(--text-muted);">Real-time armored transport status and vault chain-of-custody verification</p>
+          </div>
+          <div style="font-size: 2.2rem; color: var(--gold-primary);"><i class="fas fa-shield-alt"></i></div>
+        </div>
+
+        <div style="display: flex; gap: 16px;">
+          <input type="text" id="do-search-input" class="form-input" placeholder="Enter Delivery Order No (e.g. CDO2025080001 or PAB25071809313831)" style="flex: 1;">
+          <button class="btn btn-primary" id="btn-track-do"><i class="fas fa-search"></i> Track Parcel</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Presentation Pitch Modal -->
+  <div id="pitch-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 1000; align-items: center; justify-content: center; padding: 24px;">
+    <div style="background: #131b2e; border: 2px solid var(--gold-primary); border-radius: var(--radius-lg); max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 40px; box-shadow: var(--shadow-card); position: relative; color: #ffffff;">
+      <button onclick="closePitchModal()" style="position: absolute; top: 20px; right: 20px; background: transparent; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer;">&times;</button>
+      
+      <div style="color: var(--gold-primary); font-weight: 800; font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 8px;">FULL-STACK DEVELOPER INTERVIEW STRATEGY</div>
+      <h2 style="font-size: 1.8rem; font-weight: 900; color: #ffffff; margin-bottom: 16px;">Technical Strategy Pitch Overview</h2>
+      
+      <div style="display: flex; flex-direction: column; gap: 20px; color: #ffffff; font-size: 0.95rem;">
+        <div style="background: rgba(255,255,255,0.03); padding: 18px; border-radius: 12px; border-left: 4px solid var(--gold-primary);">
+          <h3 style="color: var(--gold-primary); margin-bottom: 6px; font-weight: 800;">1. Product & Business Insight</h3>
+          <p>PAVILION A handles nearly RM 1 Billion in bullion turnover. Presenting an institutional Deep Royal Sapphire trading desk demonstrates that you understand their high-value clientele (jewelers, pawnshops) expect security, speed, and premium polish.</p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.03); padding: 18px; border-radius: 12px; border-left: 4px solid var(--gain-green);">
+          <h3 style="color: var(--gain-green); margin-bottom: 6px; font-weight: 800;">2. Modern Full-Stack Architecture Proposal</h3>
+          <p><strong>Frontend:</strong> React / Next.js with Hallmark Dark Contrast Design System for micro-animations.<br>
+          <strong>Real-Time Data:</strong> WebSocket server (Node.js / Go) for streaming live LBMA spot prices without polling delay.<br>
+          <strong>Order Engine:</strong> Redis atomic locks & Postgres ACID transactions to prevent price slippage during B2B lock-ins.</p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.03); padding: 18px; border-radius: 12px; border-left: 4px solid var(--accent-blue);">
+          <h3 style="color: var(--accent-blue); margin-bottom: 6px; font-weight: 800;">3. Proactive Initiative</h3>
+          <p>99% of candidates just answer interview questions. By bringing a working prototype showcase, you show immediate ownership, problem-solving, and passion for their product.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 30px; text-align: right;">
+        <button class="btn btn-primary" onclick="closePitchModal()">Got It! Close Window</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delivery Order Tracking Modal -->
+  <div id="tracking-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 1000; align-items: center; justify-content: center; padding: 24px;">
+    <div style="background: #131b2e; border: 2px solid var(--gold-primary); border-radius: var(--radius-lg); max-width: 720px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 36px; box-shadow: var(--shadow-card); position: relative; color: #ffffff;">
+      <button onclick="closeTrackingModal()" style="position: absolute; top: 20px; right: 20px; background: transparent; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer;">&times;</button>
+      
+      <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border-light); padding-bottom: 16px;">
+        <img src="assets/parcel_king_logo.jpg" style="width: 60px; height: 60px; border-radius: 12px; border: 2px solid var(--gold-primary); object-fit: cover;" alt="Parcel King Logo">
+        <div>
+          <div style="color: var(--gold-primary); font-weight: 800; font-size: 0.85rem; letter-spacing: 1px;">PARCEL KING SECURED LOGISTICS TRACKING</div>
+          <h2 style="font-size: 1.5rem; font-weight: 900; margin-top: 2px;" id="tracking-modal-title">Delivery Order #CDO2025080001</h2>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 20px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-light); position: relative;">
+        <img src="assets/armored_transport.jpg" style="width: 100%; height: 200px; object-fit: cover;" alt="Armored Transport Transit Vehicle">
+        <div style="position: absolute; bottom: 12px; left: 12px; background: rgba(11,15,25,0.88); backdrop-filter: blur(4px); border: 1px solid var(--gold-primary); border-radius: 8px; padding: 6px 12px; font-size: 0.8rem; color: #ffffff; display: flex; align-items: center; gap: 8px;">
+          <span class="badge-live">LIVE GPS</span>
+          <span>Armored Escort Vehicle Unit #7 (Johor Fleet)</span>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+        <div style="background: rgba(255,255,255,0.04); padding: 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08);">
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Chain of Custody Status</div>
+          <div style="font-weight: 800; color: #34d399; font-size: 1rem; margin-top: 4px;"><i class="fas fa-shield-check"></i> IN ARMORED VAULT TRANSIT</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.04); padding: 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08);">
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Est. Branch Arrival</div>
+          <div style="font-weight: 800; color: var(--gold-primary); font-size: 1rem; margin-top: 4px;"><i class="fas fa-clock"></i> 16:30 Today (On Schedule)</div>
+        </div>
+      </div>
+
+      <div style="background: rgba(255,255,255,0.02); border-radius: 10px; padding: 16px; border: 1px solid rgba(255,255,255,0.06);">
+        <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 12px; color: var(--gold-primary);">Security Audit & Route Verification</div>
+        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem;">
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <i class="fas fa-check-circle" style="color: #34d399;"></i>
+            <span><strong>09:15 AM:</strong> Vault Security Clearance & Dual-Key Signoff (HQ Vault)</span>
+          </div>
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <i class="fas fa-check-circle" style="color: #34d399;"></i>
+            <span><strong>10:30 AM:</strong> Sealed In Armored Transport Safe #B4 (Parcel King)</span>
+          </div>
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <i class="fas fa-spinner fa-spin" style="color: var(--gold-primary);"></i>
+            <span><strong>En Route:</strong> Armed Guard Escort Highway E2 Transit</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px; text-align: right;">
+        <button class="btn btn-primary" onclick="closeTrackingModal()">Close Tracking Details</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer container">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="brand-logo" style="margin-bottom: 16px;">
+          <div class="logo-symbol">PA</div>
+          <div class="brand-text">
+            <h1>PAVILION A</h1>
+            <span>BULLION & LOGISTICS</span>
+          </div>
+        </a>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">
+          Pavilion A Bullion Sdn Bhd (1368295-D). Professional B2B precious metal trading and high-value logistics provider in Malaysia since 2014.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Bullion Services</h4>
+        <ul>
+          <li><a href="#">Spot Gold Lock-In</a></li>
+          <li><a href="#">PAMP Suisse Minted Bars</a></li>
+          <li><a href="#">Jewellery Tael Trading</a></li>
+          <li><a href="#">Scrap Metal Recycling</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Parcel King Logistics</h4>
+        <ul>
+          <li><a href="#">Secured Vault Delivery</a></li>
+          <li><a href="#">Armored Escort Transit</a></li>
+          <li><a href="#">Full Chain of Custody</a></li>
+          <li><a href="#">Merchant Insurance</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Corporate</h4>
+        <ul>
+          <li><a href="#">Johor Bahru HQ</a></li>
+          <li><a href="#">B2B Partner Portal</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Explicit Legal Disclaimer Box -->
+    <div class="legal-disclaimer-box">
+      <strong>LEGAL DISCLAIMER & NON-AFFILIATION NOTICE:</strong><br>
+      This web application is an independent concept demonstration developed solely for technical showcase and educational evaluation purposes. It is not an official commercial site, nor is it affiliated with, endorsed by, or representing any registered business entity. All gold spot tickers, order books, account balances, and delivery orders shown are simulated demo data.
+    </div>
+
+    <div class="footer-bottom">
+      Copyright © 2026 Pavilion A Bullion Sdn Bhd. Designed & Built for Portfolio Concept Showcase.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

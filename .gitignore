@@ -1,0 +1,15 @@
+# Ignore BMAD and skill infrastructure
+.agent/
+.agents/
+_bmad/
+
+# Ignore inspection dumps and scratch files
+pwgroup inspection/
+scratch/
+*.md
+
+# Ignore OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
